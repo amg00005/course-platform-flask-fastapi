@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+{% block title %}Usuarios inscritos{% endblock %}
+{% block content %}
+<section class="container my-5 py-5">
+  <div class="row">
+    <div class="col-12 mb-5">
+      <h1>{{ curso.nombre }}</h1>
+      <p class="subtitle">Lista de usuarios inscritos en este curso</p>
+      <div class="divider"></div>
+    </div>
+  </div>
+  
+  <div class="row">
+    <div class="col-12">
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Email</th>
+              <th>Rol</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for user in usuarios %}
+            <tr>
+              <td>
+                <div class="d-flex align-items-center">
+                  <div style="width: 40px; height: 40px; background-color: #000; color: #fff;" class="d-flex align-items-center justify-content-center rounded-circle me-3">
+                    {{ user.nombre[:1] }}{{ user.apellido[:1] }}
+                  </div>
+                  <div>
+                    {{ user.nombre }} {{ user.apellido }}
+                  </div>
+                </div>
+              </td>
+              <td>{{ user.email }}</td>
+              <td><span class="badge bg-dark">{{ user.rol }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      
+      <div class="mt-4">
+        <a href="{{ url_for('courses') }}" class="btn btn-outline-primary">
+          Volver a cursos
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

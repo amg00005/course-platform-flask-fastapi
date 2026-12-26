@@ -1,0 +1,287 @@
+{% extends "layout.html" %}
+{% block title %}Panel de Administración{% endblock %}
+
+{% block content %}
+<section class="container my-5 py-5">
+  <div class="row">
+    <div class="col-12 mb-5">
+      <h1>Admin</h1>
+      <div class="divider"></div>
+    </div>
+  </div>
+  
+  <div class="row mb-5">
+    <div class="col-md-3">
+      <div class="nav flex-column nav-pills" id="v-pills-tab" role="tablist">
+        <button class="nav-link active mb-2 text-start" id="v-pills-users-tab" data-bs-toggle="pill" data-bs-target="#v-pills-users" type="button" role="tab">Usuarios</button>
+        <button class="nav-link mb-2 text-start" id="v-pills-courses-tab" data-bs-toggle="pill" data-bs-target="#v-pills-courses" type="button" role="tab">Cursos</button>
+        <button class="nav-link mb-2 text-start" id="v-pills-profesores-tab" data-bs-toggle="pill" data-bs-target="#v-pills-profesores" type="button" role="tab">Profesores</button>
+        <button class="nav-link mb-2 text-start" id="v-pills-settings-tab" data-bs-toggle="pill" data-bs-target="#v-pills-settings" type="button" role="tab">Configuración</button>
+      </div>
+    </div>
+    <div class="col-md-9">
+      <div class="tab-content" id="v-pills-tabContent">
+        <div class="tab-pane fade show active" id="v-pills-users" role="tabpanel">
+          <h2 class="h3 mb-4">Usuarios Registrados</h2>
+          
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nombre</th>
+                  <th>Apellido</th>
+                  <th>Email</th>
+                  <th>Rol</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for user in users %}
+                <tr>
+                  <td>{{ user.id }}</td>
+                  <td>{{ user.nombre }}</td>
+                  <td>{{ user.apellido }}</td>
+                  <td>{{ user.email }}</td>
+                  <td><span class="badge bg-{{ 'primary' if user.id_rol == 1 else 'info' if user.id_rol == 2 else 'dark' }}">{{ user.rol_nombre }}</span></td>
+                  <td>
+                    {% if user.activo %}
+                      <span class="badge bg-success">Activo</span>
+                    {% else %}
+                      <span class="badge bg-secondary">Inactivo</span>
+                    {% endif %}
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        
+        <div class="tab-pane fade" id="v-pills-courses" role="tabpanel">
+          <h2 class="h3 mb-4">Crear nuevo curso</h2>
+          
+          <form action="{{ url_for('crear_curso') }}" method="post">
+            <div class="row">
+              <div class="col-md-6 mb-4">
+                <label class="form-label">Nombre del curso</label>
+                <input type="text" name="nombre" class="form-control" required>
+              </div>
+              <div class="col-md-6 mb-4">
+                <label class="form-label">Descripción</label>
+                <input type="text" name="descripcion" class="form-control" required>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6 mb-4">
+                <label class="form-label">Duración</label>
+                <input type="text" name="duracion" class="form-control" placeholder="Ej: 10h" required>
+              </div>
+              <div class="col-md-6 mb-4 d-flex align-items-end">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" name="disponibilidad" id="disponibilidad" checked>
+                  <label class="form-check-label" for="disponibilidad">Disponible</label>
+                </div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Crear Curso</button>
+          </form>
+          
+          <h2 class="h3 mt-5 mb-4">Cursos existentes</h2>
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nombre</th>
+                  <th>Descripción</th>
+                  <th>Duración</th>
+                  <th>Disponible</th>
+                  <th>Profesores</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for curso in cursos %}
+                <tr>
+                  <td>{{ curso.id }}</td>
+                  <td>{{ curso.nombre }}</td>
+                  <td>{{ curso.descripcion }}</td>
+                  <td>{{ curso.duracion }}</td>
+                  <td>
+                    {% if curso.disponibilidad %}
+                      <span class="badge bg-success">Sí</span>
+                    {% else %}
+                      <span class="badge bg-secondary">No</span>
+                    {% endif %}
+                  </td>
+                  <td>
+                    <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#verProfesoresModal{{ curso.id }}">Ver profesores</button>
+                  </td>
+                </tr>
+                
+                <!-- Modal para ver profesores del curso -->
+                <div class="modal fade" id="verProfesoresModal{{ curso.id }}" tabindex="-1" aria-hidden="true">
+                  <div class="modal-dialog">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h5 class="modal-title">Profesores de {{ curso.nombre }}</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                      </div>
+                      <div class="modal-body">
+                        {% set profesores_curso = get_profesores_curso(curso.id) %}
+                        {% if profesores_curso %}
+                          <ul class="list-group">
+                            {% for profesor in profesores_curso %}
+                              <li class="list-group-item d-flex justify-content-between align-items-center">
+                                {{ profesor.nombre }} {{ profesor.apellido }}
+                                <span class="badge bg-primary">{{ profesor.rol }}</span>
+                              </li>
+                            {% endfor %}
+                          </ul>
+                        {% else %}
+                          <p class="text-center">No hay profesores asignados a este curso.</p>
+                        {% endif %}
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        
+        <div class="tab-pane fade" id="v-pills-profesores" role="tabpanel">
+          <h2 class="h3 mb-4">Asignar profesor existente a curso</h2>
+          
+          <form action="{{ url_for('asignar_profesor') }}" method="post">
+            <div class="row">
+              <div class="col-md-6 mb-4">
+                <label class="form-label">Seleccionar profesor</label>
+                <select name="profesor_id" class="form-select" required>
+                  <option value="">Seleccione un profesor</option>
+                  {% for profesor in profesores %}
+                    <option value="{{ profesor.id }}">{{ profesor.nombre }} {{ profesor.apellido }} ({{ profesor.email }})</option>
+                  {% endfor %}
+                </select>
+              </div>
+              <div class="col-md-6 mb-4">
+                <label class="form-label">Seleccionar curso</label>
+                <select name="curso_id" class="form-select" required>
+                  <option value="">Seleccione un curso</option>
+                  {% for curso in cursos %}
+                    <option value="{{ curso.id }}">{{ curso.nombre }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Asignar profesor</button>
+          </form>
+          
+          <h2 class="h3 mt-5 mb-4">Crear nuevo profesor y asignar a curso</h2>
+          
+          <form action="{{ url_for('crear_profesor') }}" method="post">
+            <div class="row">
+              <div class="col-md-6 mb-4">
+                <label class="form-label">Nombre</label>
+                <input type="text" name="nombre" class="form-control" required>
+              </div>
+              <div class="col-md-6 mb-4">
+                <label class="form-label">Apellido</label>
+                <input type="text" name="apellido" class="form-control" required>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6 mb-4">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-control" required>
+              </div>
+              <div class="col-md-6 mb-4">
+                <label class="form-label">Contraseña</label>
+                <input type="password" name="password" class="form-control" required>
+              </div>
+            </div>
+            <div class="mb-4">
+              <label class="form-label">Asignar al curso</label>
+              <select name="curso_id" class="form-select" required>
+                <option value="">Seleccione un curso</option>
+                {% for curso in cursos %}
+                  <option value="{{ curso.id }}">{{ curso.nombre }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Crear profesor y asignar</button>
+          </form>
+          
+          <h2 class="h3 mt-5 mb-4">Profesores registrados</h2>
+          
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nombre</th>
+                  <th>Apellido</th>
+                  <th>Email</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for profesor in profesores %}
+                <tr>
+                  <td>{{ profesor.id }}</td>
+                  <td>{{ profesor.nombre }}</td>
+                  <td>{{ profesor.apellido }}</td>
+                  <td>{{ profesor.email }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        
+        <div class="tab-pane fade" id="v-pills-settings" role="tabpanel">
+          <h2 class="h3 mb-4">Configuración</h2>
+          
+          <form>
+            <div class="mb-4">
+              <label class="form-label">Nombre de la plataforma</label>
+              <input type="text" class="form-control" value="EFIWII">
+            </div>
+            <div class="mb-4">
+              <label class="form-label">Email de contacto</label>
+              <input type="email" class="form-control" value="contacto@efiwii.com">
+            </div>
+            <div class="mb-4 form-check">
+              <input class="form-check-input" type="checkbox" id="mantenimiento" checked>
+              <label class="form-check-label" for="mantenimiento">Modo mantenimiento desactivado</label>
+            </div>
+            <button type="button" class="btn btn-primary">Guardar configuración</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Verificar si hay parámetros en la URL para mostrar notificaciones
+    const urlParams = new URLSearchParams(window.location.search);
+    
+    if (urlParams.has('profesor_added')) {
+      showNotification('Profesor creado', 'El profesor ha sido creado y asignado correctamente.', 'success');
+    }
+    
+    if (urlParams.has('profesor_assigned')) {
+      showNotification('Profesor asignado', 'El profesor ha sido asignado correctamente al curso.', 'success');
+    }
+    
+    if (urlParams.has('error')) {
+      showNotification('Error', urlParams.get('error_msg') || 'Ha ocurrido un error.', 'error');
+    }
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Panel de Administración</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body><div style="background:#111;color:#fff;text-align:center;padding:.5rem 1rem;font-weight:600">Proyecto universitario. Demo sin servidor: no se envía ni se guarda nada. <a href="cursos.html" style="color:#ff8a73">Cursos</a> · <a href="perfil.html" style="color:#ff8a73">Perfil de ejemplo</a> · <a href="admin.html" style="color:#ff8a73">Panel de ejemplo</a></div>
+  <nav class="navbar navbar-expand-lg navbar-light">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">EFIWII</a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navContent">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="cursos.html">Cursos</a></li>
+          
+            
+            
+            <li class="nav-item"><a class="nav-link" href="perfil.html">Perfil</a></li>
+            
+              <li class="nav-item"><a class="nav-link" href="admin.html">Admin</a></li>
+            
+          
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    
+<section class="container my-5 py-5">
+  <div class="row">
+    <div class="col-12 mb-5">
+      <h1>Admin</h1>
+      <div class="divider"></div>
+    </div>
+  </div>
+  
+  <div class="row mb-5">
+    <div class="col-md-3">
+      <div class="nav flex-column nav-pills" id="v-pills-tab" role="tablist">
+        <button class="nav-link active mb-2 text-start" id="v-pills-users-tab" data-bs-toggle="pill" data-bs-target="#v-pills-users" type="button" role="tab">Usuarios</button>
+        <button class="nav-link mb-2 text-start" id="v-pills-courses-tab" data-bs-toggle="pill" data-bs-target="#v-pills-courses" type="button" role="tab">Cursos</button>
+        <button class="nav-link mb-2 text-start" id="v-pills-profesores-tab" data-bs-toggle="pill" data-bs-target="#v-pills-profesores" type="button" role="tab">Profesores</button>
+        <button class="nav-link mb-2 text-start" id="v-pills-settings-tab" data-bs-toggle="pill" data-bs-target="#v-pills-settings" type="button" role="tab">Configuración</button>
+      </div>
+    </div>
+    <div class="col-md-9">
+      <div class="tab-content" id="v-pills-tabContent">
+        <div class="tab-pane fade show active" id="v-pills-users" role="tabpanel">
+          <h2 class="h3 mb-4">Usuarios Registrados</h2>
+          
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nombre</th>
+                  <th>Apellido</th>
+                  <th>Email</th>
+                  <th>Rol</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                <tr>
+                  <td>1</td>
+                  <td>Super</td>
+                  <td>Admin</td>
+                  <td>super@admin.com</td>
+                  <td><span class="badge bg-primary">super</span></td>
+                  <td>
+                    
+                      <span class="badge bg-success">Activo</span>
+                    
+                  </td>
+                </tr>
+                
+                <tr>
+                  <td>2</td>
+                  <td>Admin</td>
+                  <td>Uno</td>
+                  <td>admin@admin.com</td>
+                  <td><span class="badge bg-info">admin</span></td>
+                  <td>
+                    
+                      <span class="badge bg-secondary">Inactivo</span>
+                    
+                  </td>
+                </tr>
+                
+                <tr>
+                  <td>3</td>
+                  <td>Pepe</td>
+                  <td>García</td>
+                  <td>pepe@correo.com</td>
+                  <td><span class="badge bg-dark">user</span></td>
+                  <td>
+                    
+                      <span class="badge bg-success">Activo</span>
+                    
+                  </td>
+                </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </div>
+        
+        <div class="tab-pane fade" id="v-pills-courses" role="tabpanel">
+          <h2 class="h3 mb-4">Crear nuevo curso</h2>
+          
+          <form action="/crear_curso" method="post">
+            <div class="row">
+              <div class="col-md-6 mb-4">
+                <label class="form-label">Nombre del curso</label>
+                <input type="text" name="nombre" class="form-control" required>
+              </div>
+              <div class="col-md-6 mb-4">
+                <label class="form-label">Descripción</label>
+                <input type="text" name="descripcion" class="form-control" required>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6 mb-4">
+                <label class="form-label">Duración</label>
+                <input type="text" name="duracion" class="form-control" placeholder="Ej: 10h" required>
+              </div>
+              <div class="col-md-6 mb-4 d-flex align-items-end">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" name="disponibilidad" id="disponibilidad" checked>
+                  <label class="form-check-label" for="disponibilidad">Disponible</label>
+                </div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Crear Curso</button>
+          </form>
+          
+          <h2 class="h3 mt-5 mb-4">Cursos existentes</h2>
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nombre</th>
+                  <th>Descripción</th>
+                  <th>Duración</th>
+                  <th>Disponible</th>
+                  <th>Profesores</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                <tr>
+                  <td>1</td>
+                  <td>Curso de Python</td>
+                  <td>Curso para aprender Python desde cero.</td>
+                  <td>10 horas</td>
+                  <td>
+                    
+                      <span class="badge bg-success">Sí</span>
+                    
+                  </td>
+                  <td>
+                    <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#verProfesoresModal1">Ver profesores</button>
+                  </td>
+                </tr>
+                
+                <!-- Modal para ver profesores del curso -->
+                <div class="modal fade" id="verProfesoresModal1" tabindex="-1" aria-hidden="true">
+                  <div class="modal-dialog">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h5 class="modal-title">Profesores de Curso de Python</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                      </div>
+                      <div class="modal-body">
+                        
+                        
+                          <p class="text-center">No hay profesores asignados a este curso.</p>
+                        
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <tr>
+                  <td>2</td>
+                  <td>APIs con FastAPI</td>
+                  <td>Crea y documenta una API REST.</td>
+                  <td>12 horas</td>
+                  <td>
+                    
+                      <span class="badge bg-success">Sí</span>
+                    
+                  </td>
+                  <td>
+                    <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#verProfesoresModal2">Ver profesores</button>
+                  </td>
+                </tr>
+                
+                <!-- Modal para ver profesores del curso -->
+                <div class="modal fade" id="verProfesoresModal2" tabindex="-1" aria-hidden="true">
+                  <div class="modal-dialog">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h5 class="modal-title">Profesores de APIs con FastAPI</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                      </div>
+                      <div class="modal-body">
+                        
+                        
+                          <p class="text-center">No hay profesores asignados a este curso.</p>
+                        
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <tr>
+                  <td>3</td>
+                  <td>Diseño web</td>
+                  <td>HTML, CSS y accesibilidad.</td>
+                  <td>8 horas</td>
+                  <td>
+                    
+                      <span class="badge bg-secondary">No</span>
+                    
+                  </td>
+                  <td>
+                    <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#verProfesoresModal3">Ver profesores</button>
+                  </td>
+                </tr>
+                
+                <!-- Modal para ver profesores del curso -->
+                <div class="modal fade" id="verProfesoresModal3" tabindex="-1" aria-hidden="true">
+                  <div class="modal-dialog">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h5 class="modal-title">Profesores de Diseño web</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                      </div>
+                      <div class="modal-body">
+                        
+                        
+                          <p class="text-center">No hay profesores asignados a este curso.</p>
+                        
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <tr>
+                  <td>4</td>
+                  <td>Bases de Datos</td>
+                  <td>Aprende diseño y consultas SQL.</td>
+                  <td>15 horas</td>
+                  <td>
+                    
+                      <span class="badge bg-success">Sí</span>
+                    
+                  </td>
+                  <td>
+                    <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#verProfesoresModal4">Ver profesores</button>
+                  </td>
+                </tr>
+                
+                <!-- Modal para ver profesores del curso -->
+                <div class="modal fade" id="verProfesoresModal4" tabindex="-1" aria-hidden="true">
+                  <div class="modal-dialog">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h5 class="modal-title">Profesores de Bases de Datos</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                      </div>
+                      <div class="modal-body">
+                        
+                        
+                          <p class="text-center">No hay profesores asignados a este curso.</p>
+                        
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+              </tbody>
+            </table>
+          </div>
+        </div>
+        
+        <div class="tab-pane fade" id="v-pills-profesores" role="tabpanel">
+          <h2 class="h3 mb-4">Asignar profesor existente a curso</h2>
+          
+          <form action="/asignar_profesor" method="post">
+            <div class="row">
+              <div class="col-md-6 mb-4">
+                <label class="form-label">Seleccionar profesor</label>
+                <select name="profesor_id" class="form-select" required>
+                  <option value="">Seleccione un profesor</option>
+                  
+                    <option value="2">Admin Uno (admin@admin.com)</option>
+                  
+                </select>
+              </div>
+              <div class="col-md-6 mb-4">
+                <label class="form-label">Seleccionar curso</label>
+                <select name="curso_id" class="form-select" required>
+                  <option value="">Seleccione un curso</option>
+                  
+                    <option value="1">Curso de Python</option>
+                  
+                    <option value="2">APIs con FastAPI</option>
+                  
+                    <option value="3">Diseño web</option>
+                  
+                    <option value="4">Bases de Datos</option>
+                  
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Asignar profesor</button>
+          </form>
+          
+          <h2 class="h3 mt-5 mb-4">Crear nuevo profesor y asignar a curso</h2>
+          
+          <form action="/crear_profesor" method="post">
+            <div class="row">
+              <div class="col-md-6 mb-4">
+                <label class="form-label">Nombre</label>
+                <input type="text" name="nombre" class="form-control" required>
+              </div>
+              <div class="col-md-6 mb-4">
+                <label class="form-label">Apellido</label>
+                <input type="text" name="apellido" class="form-control" required>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6 mb-4">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-control" required>
+              </div>
+              <div class="col-md-6 mb-4">
+                <label class="form-label">Contraseña</label>
+                <input type="password" name="password" class="form-control" required>
+              </div>
+            </div>
+            <div class="mb-4">
+              <label class="form-label">Asignar al curso</label>
+              <select name="curso_id" class="form-select" required>
+                <option value="">Seleccione un curso</option>
+                
+                  <option value="1">Curso de Python</option>
+                
+                  <option value="2">APIs con FastAPI</option>
+                
+                  <option value="3">Diseño web</option>
+                
+                  <option value="4">Bases de Datos</option>
+                
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Crear profesor y asignar</button>
+          </form>
+          
+          <h2 class="h3 mt-5 mb-4">Profesores registrados</h2>
+          
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nombre</th>
+                  <th>Apellido</th>
+                  <th>Email</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                <tr>
+                  <td>2</td>
+                  <td>Admin</td>
+                  <td>Uno</td>
+                  <td>admin@admin.com</td>
+                </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </div>
+        
+        <div class="tab-pane fade" id="v-pills-settings" role="tabpanel">
+          <h2 class="h3 mb-4">Configuración</h2>
+          
+          <form>
+            <div class="mb-4">
+              <label class="form-label">Nombre de la plataforma</label>
+              <input type="text" class="form-control" value="EFIWII">
+            </div>
+            <div class="mb-4">
+              <label class="form-label">Email de contacto</label>
+              <input type="email" class="form-control" value="contacto@efiwii.com">
+            </div>
+            <div class="mb-4 form-check">
+              <input class="form-check-input" type="checkbox" id="mantenimiento" checked>
+              <label class="form-check-label" for="mantenimiento">Modo mantenimiento desactivado</label>
+            </div>
+            <button type="button" class="btn btn-primary">Guardar configuración</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Verificar si hay parámetros en la URL para mostrar notificaciones
+    const urlParams = new URLSearchParams(window.location.search);
+    
+    if (urlParams.has('profesor_added')) {
+      showNotification('Profesor creado', 'El profesor ha sido creado y asignado correctamente.', 'success');
+    }
+    
+    if (urlParams.has('profesor_assigned')) {
+      showNotification('Profesor asignado', 'El profesor ha sido asignado correctamente al curso.', 'success');
+    }
+    
+    if (urlParams.has('error')) {
+      showNotification('Error', urlParams.get('error_msg') || 'Ha ocurrido un error.', 'error');
+    }
+  });
+</script>
+
+  </main>
+
+  <footer class="py-3 text-white mt-auto fixed-bottom">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center">
+        <p class="m-0">© 2025 EFIWII</p>
+        <div>
+          <a href="#" class="text-white me-3"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-white me-3"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="text-white"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  
+  <div id="notification" class="notification">
+    <div class="d-flex align-items-center">
+      <div id="notification-icon" class="me-3">
+        <i class="bi bi-check-circle"></i>
+      </div>
+      <div>
+        <h6 id="notification-title" class="mb-0">Notificación</h6>
+        <p id="notification-message" class="mb-0 small">Mensaje de notificación</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Función para mostrar notificaciones
+    function showNotification(title, message, type = 'success') {
+      const notification = document.getElementById('notification');
+      const notificationTitle = document.getElementById('notification-title');
+      const notificationMessage = document.getElementById('notification-message');
+      const notificationIcon = document.getElementById('notification-icon').querySelector('i');
+      
+      // Establecer contenido
+      notificationTitle.textContent = title;
+      notificationMessage.textContent = message;
+      
+      // Establecer tipo
+      notification.className = 'notification';
+      notification.classList.add(`notification-${type}`);
+      
+      // Establecer icono
+      notificationIcon.className = 'bi';
+      switch(type) {
+        case 'success':
+          notificationIcon.classList.add('bi-check-circle');
+          break;
+        case 'error':
+          notificationIcon.classList.add('bi-exclamation-circle');
+          break;
+        case 'info':
+          notificationIcon.classList.add('bi-info-circle');
+          break;
+        case 'warning':
+          notificationIcon.classList.add('bi-exclamation-triangle');
+          break;
+      }
+      
+      // Mostrar notificación
+      notification.classList.add('show');
+      
+      // Ocultar después de 5 segundos
+      setTimeout(() => {
+        notification.classList.remove('show');
+      }, 5000);
+    }
+    
+    // Verificar si hay parámetros en la URL para mostrar notificaciones
+    document.addEventListener('DOMContentLoaded', function() {
+      const urlParams = new URLSearchParams(window.location.search);
+      
+      if (urlParams.has('login_success')) {
+        showNotification('Inicio de sesión exitoso', 'Has iniciado sesión correctamente.', 'success');
+      }
+      
+      if (urlParams.has('inscription_success')) {
+        showNotification('Inscripción exitosa', 'Te has inscrito correctamente al curso.', 'success');
+      }
+      
+      if (urlParams.has('profile_updated')) {
+        showNotification('Perfil actualizado', 'Tu perfil ha sido actualizado correctamente.', 'success');
+      }
+      
+      if (urlParams.has('password_updated')) {
+        showNotification('Contraseña actualizada', 'Tu contraseña ha sido actualizada correctamente.', 'success');
+      }
+      
+      if (urlParams.has('error')) {
+        showNotification('Error', urlParams.get('error_msg') || 'Ha ocurrido un error.', 'error');
+      }
+      
+      if (urlParams.has('inscription_cancelled')) {
+        showNotification('Inscripción anulada', 'Has anulado tu inscripción al curso correctamente.', 'success');
+      }
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>document.querySelectorAll("form").forEach(f => f.addEventListener("submit", e => { e.preventDefault(); showNotification("Demo", "Aquí se enviaría el formulario.", "info"); }));</script></body>
+</html>
