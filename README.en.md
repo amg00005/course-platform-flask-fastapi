@@ -8,11 +8,11 @@ A website for enrolling in courses, with students, teachers and administrators. 
 
 **Author:** Amaia Martín Grande
 
-**[Open the live demo](https://amg00005.github.io/course-platform-flask-fastapi/)**
+**[Open the live demo](https://amg00005.github.io/course-platform-flask-fastapi/en/)**
 
-[![Demo preview](assets/demo.png)](https://amg00005.github.io/course-platform-flask-fastapi/)
+[![Demo preview](assets/demo.en.png)](https://amg00005.github.io/course-platform-flask-fastapi/en/)
 
-The demo is a static copy in Spanish. You can browse every screen and search courses, but nothing is saved.
+The demo is a static copy. You can browse every screen and search courses, but nothing is saved.
 
 ## How it is built
 
